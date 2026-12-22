@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { formatAvailabilityLabel } from '../content/builders';
 import type { ProjectItem } from '../i18n/translations';
 import { SafeImage } from './SafeImage';
 import { WorkflowSchematic } from './WorkflowSchematic';
@@ -16,10 +15,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   openCaseLabel,
   onSelect,
 }) => {
-  const availabilityLine = formatAvailabilityLabel(
-    project.availability,
-    project.price
-  );
+  const hasOverlay = Boolean(project.availability || project.price);
+  const statusColorClass =
+    project.availabilityStatus === 'out_of_stock'
+      ? 'text-[#d4d4d8]'
+      : 'text-[#f3c380]';
 
   return (
     <article className="group flex flex-col">
@@ -41,11 +41,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <WorkflowSchematic title={project.imageAlt} compact />
           )}
 
-          {availabilityLine && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-3.5 pb-3 pt-10">
-              <p className="font-mono text-[11px] font-medium tabular-nums tracking-[0.01em] text-[#f3c380]">
-                {availabilityLine}
-              </p>
+          {hasOverlay && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-3 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-3.5 pb-3 pt-11">
+              <span
+                className={`text-xs font-medium tracking-[0.01em] ${statusColorClass}`}
+              >
+                {project.availability}
+              </span>
+              {project.price && (
+                <span className="shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums tracking-tight text-[#f7f4ee] sm:text-[15px]">
+                  {project.price}
+                </span>
+              )}
             </div>
           )}
         </div>

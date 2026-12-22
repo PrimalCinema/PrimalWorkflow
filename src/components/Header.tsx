@@ -70,14 +70,19 @@ export const Header: React.FC<HeaderProps> = ({
           : 'border-b border-line/60 bg-canvas/80 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 px-6 lg:gap-8 lg:px-8">
         {/* Zone 1: Brand wordmark */}
         <a
           href="#home"
           onClick={(e) => handleRouteClick(e, 'home')}
-          className="shrink-0 whitespace-nowrap text-base font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:text-[17px]"
+          className="flex shrink-0 flex-col justify-center leading-none transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
-          PrimalWorkflow
+          <span className="whitespace-nowrap text-base font-semibold tracking-tight text-ink sm:text-[17px]">
+            PrimalWorkflow
+          </span>
+          <span className="mt-1 whitespace-nowrap text-xs font-medium tracking-[0.08em] text-muted sm:text-[13px]">
+            {t.tagline}
+          </span>
         </a>
 
         {/* Zone 2: Desktop page navigation */}

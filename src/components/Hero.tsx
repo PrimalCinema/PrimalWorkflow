@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({ t, onNavigate }) => {
           {/* Left typographic anchor */}
           <div className="flex flex-col justify-center lg:col-span-6">
             <div className="space-y-6">
-              <p className="font-mono text-xs tracking-wide text-muted">
+              <p className="text-[13px] font-medium tracking-[0.01em] text-subtle">
                 {t.kicker}
               </p>
 
@@ -64,7 +64,7 @@ export const Hero: React.FC<HeroProps> = ({ t, onNavigate }) => {
               />
             </div>
             {t.imageCaption && (
-              <figcaption className="mt-3 text-balance font-mono text-[11px] leading-relaxed text-subtle">
+              <figcaption className="mt-3 text-balance text-xs leading-relaxed text-subtle">
                 {t.imageCaption}
               </figcaption>
             )}

@@ -69,6 +69,7 @@ export interface UiTranslations {
     description: string;
   };
   nav: {
+    tagline: string;
     home: string;
     projects: string;
     notes: string;
@@ -128,6 +129,12 @@ export interface UiTranslations {
     sectionIntro: string;
     readNote: string;
     emptyState: string;
+    emptyTagState: string;
+    allTags: string;
+    tagFilterLabel: string;
+    viewModeLabel: string;
+    viewList: string;
+    viewGrid: string;
     modal: {
       close: string;
       takeawayLabel: string;
@@ -227,6 +234,7 @@ export const uiTranslations: Record<Language, UiTranslations> = {
         'Independent studio and field notes by PrimalWorkflow. Quiet tools, desk lighting studies, precision fixtures, and minimal publishing workflows.',
     },
     nav: {
+      tagline: 'Light Workshop',
       home: 'Home',
       projects: 'Projects',
       notes: 'Notes',
@@ -294,6 +302,12 @@ export const uiTranslations: Record<Language, UiTranslations> = {
         'Short field observations on making tools, arranging desk light, and keeping digital systems simple.',
       readNote: 'Read note',
       emptyState: 'No notes published yet.',
+      emptyTagState: 'No notes with this tag yet.',
+      allTags: 'All',
+      tagFilterLabel: 'Filter notes by tag',
+      viewModeLabel: 'Notes layout view',
+      viewList: 'List view',
+      viewGrid: 'Grid view',
       modal: {
         close: 'Close note',
         takeawayLabel: 'In short',
@@ -347,6 +361,7 @@ export const uiTranslations: Record<Language, UiTranslations> = {
         'Независимая студия и заметки PrimalWorkflow: спокойные инструменты, световые исследования, точная оснастка и минималистичные статические сайты.',
     },
     nav: {
+      tagline: 'Мастерская света',
       home: 'Главная',
       projects: 'Проекты',
       notes: 'Заметки',
@@ -414,6 +429,12 @@ export const uiTranslations: Record<Language, UiTranslations> = {
         'Короткие наблюдения о создании инструментов, настройке настольного света и простоте цифровых систем.',
       readNote: 'Читать заметку',
       emptyState: 'Опубликованных заметок пока нет.',
+      emptyTagState: 'С этим тегом пока нет заметок.',
+      allTags: 'Все',
+      tagFilterLabel: 'Фильтр заметок по тегам',
+      viewModeLabel: 'Режим отображения заметок',
+      viewList: 'Списком',
+      viewGrid: 'Плиткой',
       modal: {
         close: 'Закрыть заметку',
         takeawayLabel: 'Короткий вывод',

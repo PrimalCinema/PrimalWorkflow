@@ -8,6 +8,7 @@ import type {
 } from '../i18n/translations';
 import { Hero } from './Hero';
 import { ProjectCard } from './ProjectCard';
+import { SafeImage } from './SafeImage';
 
 interface HomePageProps {
   dict: TranslationDictionary;
@@ -102,26 +103,29 @@ export const HomePage: React.FC<HomePageProps> = ({
                     type="button"
                     onClick={() => onSelectNote(note)}
                     aria-label={`${dict.notes.readNote}: ${note.title}`}
-                    className="group grid w-full grid-cols-1 gap-4 py-6 text-left transition-colors duration-150 hover:bg-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-3 md:grid-cols-12 md:items-center md:gap-6"
+                    className="group grid w-full grid-cols-1 gap-4 py-6 text-left transition-colors duration-150 hover:bg-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-3 md:grid-cols-12 md:items-start md:gap-6"
                   >
                     {note.imageUrl ? (
                       <div className="aspect-[4/3] w-full max-w-[200px] overflow-hidden rounded-md border border-line bg-surface md:col-span-3 md:max-w-none">
-                        <img
+                        <SafeImage
                           src={note.imageUrl}
                           alt={note.imageAlt}
-                          loading="lazy"
+                          fallbackTitle={note.title}
                           className="h-full w-full object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                         />
                       </div>
                     ) : (
-                      <div className="font-mono text-xs tabular-nums text-subtle md:col-span-3">
+                      <div className="text-xs tabular-nums text-subtle md:col-span-3 md:pt-0.5">
                         <time dateTime={note.date}>{note.date}</time>
                       </div>
                     )}
 
-                    <div className="space-y-1.5 md:col-span-7">
+                    <div className="flex flex-col md:col-span-8">
+                      <h3 className="text-base font-semibold leading-snug tracking-tight text-ink transition-colors duration-150 group-hover:text-accent sm:text-lg">
+                        {note.title}
+                      </h3>
                       {note.imageUrl && (
-                        <div className="font-mono text-[11px] tabular-nums text-subtle">
+                        <div className="mt-1 text-xs tabular-nums text-subtle">
                           <time dateTime={note.date}>{note.date}</time>
                           {metaLine && (
                             <>
@@ -136,19 +140,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                           )}
                         </div>
                       )}
-                      <h3 className="text-base font-semibold tracking-tight text-ink transition-colors duration-150 group-hover:text-accent sm:text-lg">
-                        {note.title}
-                      </h3>
                       {note.excerpt && (
-                        <p className="max-w-[60ch] text-sm leading-relaxed text-muted">
+                        <p className="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted">
                           {note.excerpt}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 font-mono text-[11px] text-subtle md:col-span-2 md:justify-end">
+                    <div className="flex items-start justify-between gap-4 text-xs text-subtle md:col-span-1 md:justify-end md:pt-0.5">
                       {!note.imageUrl && metaLine && (
-                        <span className="whitespace-nowrap">{metaLine}</span>
+                        <span className="whitespace-nowrap md:hidden">
+                          {metaLine}
+                        </span>
                       )}
                       <ArrowUpRight
                         className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"

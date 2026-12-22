@@ -34,9 +34,18 @@ function readStoredValue(key: string): string | null {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>(() =>
-    resolveLanguage(readStoredValue(STORAGE_KEYS.language))
-  );
+  const [language, setLanguage] = useState<Language>(() => {
+    const browserLanguages =
+      typeof navigator !== 'undefined'
+        ? navigator.languages?.length
+          ? navigator.languages
+          : navigator.language
+        : undefined;
+    return resolveLanguage(
+      readStoredValue(STORAGE_KEYS.language),
+      browserLanguages
+    );
+  });
   const [theme, setTheme] = useState<Theme>(() =>
     resolveTheme(readStoredValue(STORAGE_KEYS.theme))
   );
@@ -81,8 +90,12 @@ export default function App() {
 
   // Sync active page and deep-link modals with browser URL hash
   useEffect(() => {
+    let prevRoute: PageRoute | null = null;
+
     const applyHash = () => {
       const parsed = parseHashState(window.location.hash);
+      const routeChanged = prevRoute !== null && prevRoute !== parsed.route;
+      prevRoute = parsed.route;
       setActiveRoute(parsed.route);
 
       if (parsed.projectSlug) {
@@ -100,6 +113,9 @@ export default function App() {
       } else {
         setSelectedProjectId(null);
         setSelectedNoteId(null);
+        if (routeChanged) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
       }
     };
 

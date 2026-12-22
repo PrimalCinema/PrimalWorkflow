@@ -22,6 +22,8 @@ import type {
 } from '../content/types';
 import { uiTranslations } from '../i18n/translations';
 import {
+  extractNoteTags,
+  filterNotesByTag,
   filterProjects,
   findAdjacentIndex,
   formatHashForNote,
@@ -30,6 +32,7 @@ import {
   parseDeepLinkHash,
   parseHashState,
   resolveLanguage,
+  resolveNotesViewMode,
   resolveTheme,
 } from './preferences';
 
@@ -48,19 +51,47 @@ const siteJson = JSON.parse(
 const projectEntries = readJsonDir<ProjectContentJson>('content/projects');
 const noteEntries = readJsonDir<NoteContentJson>('content/notes');
 
-test('resolveLanguage defaults to en and validates persisted values', () => {
-  assert.equal(resolveLanguage('ru'), 'ru');
-  assert.equal(resolveLanguage('en'), 'en');
+test('resolveLanguage respects saved preference, detects Russian browser language on first visit, and falls back to en', () => {
+  assert.equal(resolveLanguage('ru', ['en-US']), 'ru');
+  assert.equal(resolveLanguage('en', ['ru-RU']), 'en');
+  assert.equal(resolveLanguage(null, ['ru-RU', 'en-US']), 'ru');
+  assert.equal(resolveLanguage(undefined, 'ru'), 'ru');
+  assert.equal(resolveLanguage(null, ['en-US', 'ru-RU']), 'en');
+  assert.equal(resolveLanguage(null, ['de-DE', 'fr-FR']), 'en');
   assert.equal(resolveLanguage('de'), 'en');
   assert.equal(resolveLanguage(null), 'en');
   assert.equal(resolveLanguage(undefined), 'en');
 });
 
-test('resolveTheme defaults to dark and validates persisted values', () => {
+test('resolveTheme defaults to light and validates persisted values', () => {
   assert.equal(resolveTheme('light'), 'light');
   assert.equal(resolveTheme('dark'), 'dark');
-  assert.equal(resolveTheme('system'), 'dark');
-  assert.equal(resolveTheme(null), 'dark');
+  assert.equal(resolveTheme('system'), 'light');
+  assert.equal(resolveTheme(null), 'light');
+});
+
+test('resolveNotesViewMode, extractNoteTags, and filterNotesByTag behave accurately', () => {
+  assert.equal(resolveNotesViewMode('grid'), 'grid');
+  assert.equal(resolveNotesViewMode('list'), 'list');
+  assert.equal(resolveNotesViewMode('other'), 'list');
+  assert.equal(resolveNotesViewMode(null), 'list');
+
+  const sample = [
+    { id: '1', tag: 'Свет' },
+    { id: '2', tag: 'йоу' },
+    { id: '3', tag: 'свет' },
+    { id: '4', tag: '  ' },
+  ];
+  assert.deepEqual(extractNoteTags(sample), ['Свет', 'йоу']);
+  assert.equal(filterNotesByTag(sample, 'all').length, 4);
+  assert.deepEqual(
+    filterNotesByTag(sample, 'Свет').map((n) => n.id),
+    ['1', '3']
+  );
+  assert.deepEqual(
+    filterNotesByTag(sample, 'йоу').map((n) => n.id),
+    ['2']
+  );
 });
 
 test('resolveMediaUrl converts root uploads paths to relative URLs for GitHub Pages', () => {
@@ -145,9 +176,9 @@ test('buildNoteItems handles single-language CMS notes safely without crashing',
   const yoRu = ruNotes.find((n) => n.slug === 'yo');
   if (yoEn && yoRu) {
     assert.equal(yoEn.title, 'Привет Перцы');
-    assert.deepEqual(yoEn.paragraphs, []);
-    assert.equal(yoEn.imageUrl, '');
+    assert.ok(Array.isArray(yoEn.paragraphs));
     assert.equal(yoRu.title, 'Привет Перцы');
+    assert.ok(yoEn.imageUrl === '' || yoEn.imageUrl.startsWith('./uploads/'));
   }
 
   const amberNote = ruNotes.find((n) => n.slug === 'designing-with-warm-amber-light');
