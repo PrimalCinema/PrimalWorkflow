@@ -1,0 +1,29 @@
+{
+  "slug": "matte-surfaces-and-tactile-feedback",
+  "date": "2026-07-09",
+  "published": true,
+  "en": {
+    "title": "Matte surfaces, brass accents, and restraint",
+    "tag": "Experiments",
+    "readTime": "2 min read",
+    "excerpt": "Lessons from photographing anodized aluminum, smoked wood, and stone under harsh single-point light.",
+    "paragraphs": [
+      "Glossy plastic looks sleek in a sterile render and looks messy five minutes after someone touches it. Matte anodizing, raw brass, and oiled walnut absorb reflections so form stays legible from any angle.",
+      "The surprise comes from pairing them: one subtle warm highlight—whether a single brass dial or an active link on a dark page—carries far more weight when ninety percent of the surface stays calm and neutral.",
+      "Whenever a layout or prototype feels noisy, the most reliable fix is usually removing one decorative detail rather than adding another."
+    ],
+    "keyTakeaway": "Reserve contrast for the single part of the object or interface meant to be touched next."
+  },
+  "ru": {
+    "title": "Матовые поверхности, латунь и сдержанность",
+    "tag": "Эксперименты",
+    "readTime": "2 мин",
+    "excerpt": "Наблюдения после съёмок анодированного алюминия, копчёного дерева и камня при жёстком боковом свете.",
+    "paragraphs": [
+      "Глянец красиво выглядит на стерильном рендере, но теряет аккуратность через пять минут после первого прикосновения. Матовое анодирование, сырая латунь и масло на орехе гасят лишние блики.",
+      "Главный эффект даёт контраст пропорций: одна тёплая деталь — латунная ручка или активная кнопка на тёмном экране — работает гораздо точнее, когда девяносто процентов пространства остаётся спокойным.",
+      "Если макет или прототип кажется перегруженным, чаще всего помогает убрать один декоративный штрих, а не добавлять новый."
+    ],
+    "keyTakeaway": "Оставляйте контраст для единственного элемента, к которому человек должен прикоснуться следующим."
+  }
+}

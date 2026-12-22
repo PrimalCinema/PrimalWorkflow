@@ -1,0 +1,29 @@
+{
+  "slug": "case-for-static-bilingual-sites",
+  "date": "2026-10-04",
+  "published": true,
+  "en": {
+    "title": "Keeping a personal studio site static and bilingual",
+    "tag": "Workflow",
+    "readTime": "4 min read",
+    "excerpt": "Notes on structuring typed EN/RU content files so adding a new project or essay takes minutes via Pages CMS without touching a database.",
+    "paragraphs": [
+      "Every extra layer between a thought and a published note adds friction. When a site requires database migrations or authentication dashboards just to fix a typo, it quietly stops getting updated.",
+      "By placing every project card and journal entry inside clean JSON files managed by Pages CMS, both English and Russian stay side by side and deploy straight to GitHub Pages.",
+      "Static HTML built from versioned content files stays fast, portable, and readable years after framework versions shift."
+    ],
+    "keyTakeaway": "Treat personal archives as versioned source files first; reach for databases only when data genuinely changes every minute."
+  },
+  "ru": {
+    "title": "Зачем держать личный сайт статическим и двуязычным",
+    "tag": "Процесс",
+    "readTime": "4 мин",
+    "excerpt": "Как устроены файлы EN/RU, чтобы публикация новой заметки занимала минуты через Pages CMS без базы данных.",
+    "paragraphs": [
+      "Каждый лишний слой между мыслью и опубликованной строкой снижает желание возвращаться к сайту. Когда ради исправления опечатки приходится обновлять базу или заходить в сложную админку, архив быстро замирает.",
+      "Если хранить проекты и заметки в простых JSON-файлах под управлением Pages CMS, английская и русская версии редактируются рядом и сразу уходят на GitHub Pages.",
+      "Статический результат из файлов под контролем версий живёт годами: он быстрый, переносимый и не зависит от сторонних серверов."
+    ],
+    "keyTakeaway": "Храните личный архив как обычные файлы под контролем версий; база данных нужна только там, где состояние постоянно меняется."
+  }
+}

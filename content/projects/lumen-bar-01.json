@@ -1,0 +1,45 @@
+{
+  "slug": "lumen-bar-01",
+  "category": "light",
+  "year": "2026",
+  "order": 1,
+  "image": "/uploads/lumen-bar-01.jpg",
+  "en": {
+    "title": "Lumen Bar 01",
+    "summary": "Linear anodized key light tuned to 2700K for calm desk sessions and low-glare overhead capture.",
+    "role": "Industrial Design & Optics",
+    "status": "Active Prototype",
+    "imageAlt": "Black anodized aluminum linear LED light bar resting on dark basalt stone with a recessed warm amber diffuser glow.",
+    "paragraphs": [
+      "Most studio LED bars prioritize raw lumen output over how a room feels after four hours of work. Lumen Bar 01 started as a reaction to harsh blue-white spill and noisy cooling fans.",
+      "The body is milled from a single triangular extrusion with a deep recessed diffuser baffle, cutting off direct eye glare while casting an even 2700K amber wash across matte slate and paper surfaces.",
+      "A single rotary dimmer on the end cap runs silent PWM at 32 kHz so camera shutter speeds never catch flicker during overhead filming or macro product documentation."
+    ],
+    "specs": [
+      { "label": "Enclosure", "value": "6061-T6 aluminum, matte black anodize" },
+      { "label": "Color Temp", "value": "2700K fixed, CRI 97+" },
+      { "label": "Dimming", "value": "32 kHz silent rotary control" },
+      { "label": "Dimensions", "value": "420 × 38 × 44 mm" }
+    ],
+    "outcome": "Now serves as the primary desk and overhead documentation light, replacing two bulky tripod softboxes."
+  },
+  "ru": {
+    "title": "Lumen Bar 01",
+    "summary": "Линейный анодированный светильник 2700K для спокойной работы за столом и съёмки сверху без бликов.",
+    "role": "Промдизайн и оптика",
+    "status": "Активный прототип",
+    "imageAlt": "Чёрный анодированный линейный LED-светильник на тёмном базальтовом камне с мягким тёплым янтарным рассеивателем.",
+    "paragraphs": [
+      "Большинство студийных ламп гонятся за максимальной яркостью, забывая о том, как ощущается комната через четыре часа работы. Lumen Bar 01 появился как ответ на холодный заливающий свет и шумные кулеры.",
+      "Корпус выполнен из треугольного алюминиевого профиля с глубоким экранированием: прямой источник скрыт от глаз, а ровный янтарный поток 2700K мягко ложится на камень, металл и бумагу.",
+      "Поворотный диммер на торце работает на частоте 32 кГц — полностью бесшумно и без мерцания на любой выдержке камеры."
+    ],
+    "specs": [
+      { "label": "Корпус", "value": "Алюминий 6061-T6, чёрное матовое анодирование" },
+      { "label": "Температура", "value": "Фиксированная 2700K, CRI 97+" },
+      { "label": "Диммирование", "value": "Бесшумный ШИМ 32 кГц" },
+      { "label": "Габариты", "value": "420 × 38 × 44 мм" }
+    ],
+    "outcome": "Стал основным настольным и верхним светом в мастерской, заменив два громоздких софтбокса на стойках."
+  }
+}

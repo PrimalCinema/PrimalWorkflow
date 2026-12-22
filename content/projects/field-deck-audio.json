@@ -1,0 +1,45 @@
+{
+  "slug": "field-deck-audio",
+  "category": "tools",
+  "year": "2025",
+  "order": 3,
+  "image": "/uploads/field-deck.jpg",
+  "en": {
+    "title": "Field Deck Concept",
+    "summary": "Tactile two-channel audio recorder study built around physical dials and an amber monochrome meter.",
+    "role": "Product Concept & UI",
+    "status": "Exploratory Study",
+    "imageAlt": "Compact dark charcoal anodized aluminum field audio recorder with four machined rotary knobs and a subtle amber waveform screen.",
+    "paragraphs": [
+      "Touchscreens fail in cold weather and demand visual attention while recording. Field Deck reimagines a pocket voice and room-tone recorder with four oversized aluminum controls dedicated to record, stop, monitor, and gain.",
+      "The recessed OLED readout strips away nested menus, showing only elapsed time, battery state, format, and a high-contrast amber waveform trace legible in dim interiors or shaded daylight.",
+      "File naming follows a predictable ISO timestamp convention so raw WAV recordings drop straight into archival project folders without manual renaming."
+    ],
+    "specs": [
+      { "label": "Inputs", "value": "Dual XLR/TRS combo + omni reference mic" },
+      { "label": "Recording", "value": "48 kHz / 24-bit uncompressed WAV" },
+      { "label": "Display", "value": "Amber monochrome OLED, low-glare glass" },
+      { "label": "Storage", "value": "Removable microSD + USB-C offload" }
+    ],
+    "outcome": "Established the interface grammar now applied across PrimalWorkflow’s lightweight desktop utilities."
+  },
+  "ru": {
+    "title": "Концепт Field Deck",
+    "summary": "Портативный двухканальный рекордер с физическими энкодерами и спокойным янтарным OLED-экраном.",
+    "role": "Концепт и интерфейс",
+    "status": "Исследовательский макет",
+    "imageAlt": "Компактный полевой аудиорекордер в тёмном анодированном корпусе с четырьмя металлическими ручками и янтарной осциллограммой.",
+    "paragraphs": [
+      "Сенсорные экраны плохо ведут себя на холоде и постоянно требуют взгляда. Field Deck переосмысливает карманный рекордер через четыре крупные алюминиевые ручки: запись, стоп, мониторинг и усиление.",
+      "Углублённый монохромный экран без вложенных меню показывает только таймер, питание, формат и контрастную янтарную линию сигнала, хорошо читаемую и в сумерках, и в тени днём.",
+      "Имена файлов сразу формируются по стандарту ISO с датой и временем, чтобы записи ложились в архив проекта без ручной сортировки."
+    ],
+    "specs": [
+      { "label": "Входы", "value": "Два комбо XLR/TRS и опорный микрофон" },
+      { "label": "Запись", "value": "WAV 48 кГц / 24 бит без сжатия" },
+      { "label": "Экран", "value": "Янтарный монохромный OLED с антибликом" },
+      { "label": "Память", "value": "Съёмная microSD и выгрузка по USB-C" }
+    ],
+    "outcome": "Задал визуальную грамматику интерфейсов, которая теперь используется в утилитах PrimalWorkflow."
+  }
+}

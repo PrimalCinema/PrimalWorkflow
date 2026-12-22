@@ -1,0 +1,6 @@
+{
+  "name": "PrimalWorkflow",
+  "description": "Independent studio site and bilingual journal (EN / RU) for PrimalWorkflow — focused workflows, physical light, custom tools, and quiet experiments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

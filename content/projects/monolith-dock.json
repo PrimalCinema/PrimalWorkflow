@@ -1,0 +1,45 @@
+{
+  "slug": "monolith-dock",
+  "category": "tools",
+  "year": "2024",
+  "order": 4,
+  "image": "/uploads/monolith-dock.jpg",
+  "en": {
+    "title": "Monolith Desk Block",
+    "summary": "Smoked walnut and blackened steel vertical stand that keeps drives, cables, and daily pen anchored.",
+    "role": "Material Study & Fabrication",
+    "status": "Daily Studio Object",
+    "imageAlt": "Minimalist vertical desk dock made of smoked walnut wood and blackened steel holding a matte black pen and aluminum SSD drive in warm window light.",
+    "paragraphs": [
+      "External SSDs and braided cables tend to migrate across a desk until they vanish behind a monitor. Monolith condenses daily essentials into a compact vertical footprint weighed down by a blackened steel spine.",
+      "A rear routing channel holds USB-C cords firmly under mild friction so unplugging a drive never sends the cable dropping behind the table edge.",
+      "Finished in matte hardwax oil, the smoked walnut softens against anodized hardware and develops a quiet patina over years of daily handling."
+    ],
+    "specs": [
+      { "label": "Timber", "value": "Kiln-dried smoked walnut, hardwax oil" },
+      { "label": "Core", "value": "6 mm blackened brushed carbon steel" },
+      { "label": "Footprint", "value": "88 × 72 × 168 mm" },
+      { "label": "Cable Channel", "value": "Fits braided cords up to 5.2 mm" }
+    ],
+    "outcome": "Replaced a cluttered aluminum hub tray and turned daily drive swaps into a calm one-handed motion."
+  },
+  "ru": {
+    "title": "Настольный блок Monolith",
+    "summary": "Вертикальный органайзер из копчёного ореха и чернёной стали для дисков, кабелей и рабочей ручки.",
+    "role": "Материаловедение и сборка",
+    "status": "Объект в работе",
+    "imageAlt": "Минималистичная вертикальная подставка из тёмного ореха и чернёной стали с чёрной ручкой и алюминиевым SSD в тёплом свете окна.",
+    "paragraphs": [
+      "Внешние SSD и провода быстро расползаются по столу и падают за его край. Monolith собирает ежедневные мелочи в узкий вертикальный объём с тяжёлым стальным основанием.",
+      "Задний канал удерживает кабель USB-C лёгким трением: когда вы отключаете накопитель, провод остаётся ровно на своём месте.",
+      "Орех пропитан матовым маслом-воском — он мягко контрастирует с холодным анодированным металлом и красиво стареет от прикосновений."
+    ],
+    "specs": [
+      { "label": "Дерево", "value": "Копчёный орех, матовое масло-воск" },
+      { "label": "Сердечник", "value": "Чернёная сталь 6 мм" },
+      { "label": "Размер", "value": "88 × 72 × 168 мм" },
+      { "label": "Канал", "value": "Под кабели в оплётке до 5,2 мм" }
+    ],
+    "outcome": "Убрал лишний беспорядок с поверхности стола и сделал подключение рабочих дисков привычным движением одной руки."
+  }
+}

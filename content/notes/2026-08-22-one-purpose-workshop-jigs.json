@@ -1,0 +1,29 @@
+{
+  "slug": "one-purpose-workshop-jigs",
+  "date": "2026-08-22",
+  "published": true,
+  "en": {
+    "title": "The quiet relief of single-purpose workshop jigs",
+    "tag": "Tools",
+    "readTime": "3 min read",
+    "excerpt": "A simple fixture machined for one repetitive setup often saves more mental energy than a sprawling multi-tool.",
+    "paragraphs": [
+      "Universal tools promise to handle everything, which usually means they excel at calibrating themselves while forcing you to repeat measurements by hand every single afternoon.",
+      "Building a dedicated camera indexing plate or a fixed walnut cable dock removes tiny micro-decisions before they interrupt real work. You reach, drop the object in place, and move directly to the next step.",
+      "Good workflows rarely feel impressive on first glance—they just feel noticeably lighter after a month of steady use."
+    ],
+    "keyTakeaway": "Automate or physically index the two-minute setup tasks you dread repeating every day."
+  },
+  "ru": {
+    "title": "Тихая польза оснастки под одну задачу",
+    "tag": "Инструменты",
+    "readTime": "3 мин",
+    "excerpt": "Небольшой кондуктор для повторяющейся операции часто экономит больше сил, чем универсальный комбайн.",
+    "paragraphs": [
+      "Универсальные приспособления обещают всё сразу, но обычно требуют заново выставлять каждый угол и размер перед началом работы.",
+      "Простая площадка под камеру или тяжёлая деревянная подставка для кабелей снимают десятки микрорешений ещё до того, как вы сядете за основную задачу.",
+      "Хороший рабочий процесс редко впечатляет в первый день — его ценность заметна через месяц спокойной ежедневной работы."
+    ],
+    "keyTakeaway": "Закрепляйте физически или автоматизируйте именно те двухминутные настройки, которые повторяются каждый день."
+  }
+}

@@ -1,0 +1,350 @@
+media:
+  name: uploads
+  label: Media Library
+  input: public/uploads
+  output: /uploads
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp, avif, svg]
+  rename: safe
+
+content:
+  - name: site
+    label: Site Settings & Copy
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: domain
+        label: Domain
+        type: string
+        required: true
+        default: primalworkflow.com
+      - name: email
+        label: Contact Email
+        type: string
+        required: true
+      - name: githubUrl
+        label: GitHub URL
+        type: string
+        required: true
+      - name: heroImage
+        label: Hero Image
+        type: image
+        description: Shown on the right side of the hero section (recommended 4:3).
+      - name: en
+        label: English Copy (EN)
+        type: object
+        fields:
+          - name: heroKicker
+            label: Hero Kicker
+            type: string
+            required: true
+          - name: heroHeadline
+            label: Hero Headline
+            type: string
+            required: true
+          - name: heroSubtitle
+            label: Hero Subtitle
+            type: text
+            required: true
+          - name: heroImageCaption
+            label: Hero Image Caption
+            type: string
+          - name: heroImageAlt
+            label: Hero Image Alt Text
+            type: string
+          - name: aboutLead
+            label: About Lead
+            type: text
+            required: true
+          - name: aboutBody
+            label: About Body
+            type: text
+            required: true
+          - name: focusValue
+            label: Studio Focus
+            type: string
+          - name: principles
+            label: Principles
+            type: object
+            list: true
+            fields:
+              - name: number
+                label: Number
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+      - name: ru
+        label: Russian Copy (RU)
+        type: object
+        fields:
+          - name: heroKicker
+            label: Hero Kicker
+            type: string
+            required: true
+          - name: heroHeadline
+            label: Hero Headline
+            type: string
+            required: true
+          - name: heroSubtitle
+            label: Hero Subtitle
+            type: text
+            required: true
+          - name: heroImageCaption
+            label: Hero Image Caption
+            type: string
+          - name: heroImageAlt
+            label: Hero Image Alt Text
+            type: string
+          - name: aboutLead
+            label: About Lead
+            type: text
+            required: true
+          - name: aboutBody
+            label: About Body
+            type: text
+            required: true
+          - name: focusValue
+            label: Studio Focus
+            type: string
+          - name: principles
+            label: Principles
+            type: object
+            list: true
+            fields:
+              - name: number
+                label: Number
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    format: json
+    extension: json
+    filename: '{fields.slug}.json'
+    view:
+      fields: [order, slug, category, year]
+      primary: slug
+      sort: [order, year]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: slug
+        label: Slug (URL ID)
+        type: string
+        required: true
+        description: Unique lowercase ID used in links, e.g. lumen-bar-01
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - name: tools
+              label: Tools
+            - name: light
+              label: Light
+            - name: experiments
+              label: Experiments
+      - name: year
+        label: Year
+        type: string
+        required: true
+      - name: order
+        label: Display Order
+        type: number
+        default: 10
+      - name: image
+        label: Preview Image
+        type: image
+        description: Leave empty to display the built-in workflow schematic graphic.
+      - name: en
+        label: English (EN)
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: summary
+            label: Short Summary
+            type: text
+            required: true
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: status
+            label: Status
+            type: string
+            required: true
+          - name: imageAlt
+            label: Image Alt Text
+            type: string
+          - name: paragraphs
+            label: Case Study Paragraphs
+            type: text
+            list: true
+          - name: specs
+            label: Specifications
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: string
+                required: true
+          - name: outcome
+            label: Outcome / Result
+            type: text
+            required: true
+      - name: ru
+        label: Russian (RU)
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: summary
+            label: Short Summary
+            type: text
+            required: true
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: status
+            label: Status
+            type: string
+            required: true
+          - name: imageAlt
+            label: Image Alt Text
+            type: string
+          - name: paragraphs
+            label: Case Study Paragraphs
+            type: text
+            list: true
+          - name: specs
+            label: Specifications
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: value
+                label: Value
+                type: string
+                required: true
+          - name: outcome
+            label: Outcome / Result
+            type: text
+            required: true
+
+  - name: notes
+    label: Notes / Journal
+    type: collection
+    path: content/notes
+    format: json
+    extension: json
+    filename: '{fields.date}-{fields.slug}.json'
+    view:
+      fields: [date, slug, published]
+      primary: slug
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: slug
+        label: Slug (URL ID)
+        type: string
+        required: true
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: en
+        label: English (EN)
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: tag
+            label: Tag
+            type: string
+            required: true
+          - name: readTime
+            label: Read Time
+            type: string
+            required: true
+          - name: excerpt
+            label: Excerpt
+            type: text
+            required: true
+          - name: paragraphs
+            label: Article Paragraphs
+            type: text
+            list: true
+          - name: keyTakeaway
+            label: Key Takeaway
+            type: text
+            required: true
+      - name: ru
+        label: Russian (RU)
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: tag
+            label: Tag
+            type: string
+            required: true
+          - name: readTime
+            label: Read Time
+            type: string
+            required: true
+          - name: excerpt
+            label: Excerpt
+            type: text
+            required: true
+          - name: paragraphs
+            label: Article Paragraphs
+            type: text
+            list: true
+          - name: keyTakeaway
+            label: Key Takeaway
+            type: text
+            required: true

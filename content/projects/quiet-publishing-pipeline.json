@@ -1,0 +1,45 @@
+{
+  "slug": "quiet-publishing-pipeline",
+  "category": "experiments",
+  "year": "2026",
+  "order": 6,
+  "image": "",
+  "en": {
+    "title": "Static Field Log",
+    "summary": "Zero-backend publishing workflow compiling bilingual Pages CMS entries and project archives for GitHub Pages.",
+    "role": "Frontend Architecture",
+    "status": "In Production",
+    "imageAlt": "Minimalist geometric schematic illustrating bilingual JSON source files compiling into clean static web bundles.",
+    "paragraphs": [
+      "Personal websites often collapse under database updates, heavy CMS plugins, and fragile hosting bills. Static Field Log distills publishing down to plain JSON content files managed via Pages CMS and static Vite builds.",
+      "Every piece of content—project specs, bilingual essays, and studio copy—is compiled automatically into clean HTML, CSS, and JavaScript files on every push to GitHub.",
+      "No tracking scripts, no runtime API latency, and predictable sub-second page loads from GitHub Pages."
+    ],
+    "specs": [
+      { "label": "Stack", "value": "React, TypeScript, Vite, Tailwind CSS" },
+      { "label": "CMS", "value": "Pages CMS (.pages.yml + JSON content)" },
+      { "label": "Hosting", "value": "GitHub Pages via GitHub Actions" },
+      { "label": "Persistence", "value": "localStorage for language & theme only" }
+    ],
+    "outcome": "Powers primalworkflow.com with clean maintainability and effortless edits right inside pagescms.org."
+  },
+  "ru": {
+    "title": "Статический журнал",
+    "summary": "Двуязычный конвейер без бэкенда: записи из Pages CMS автоматически собираются в статический сайт на GitHub Pages.",
+    "role": "Фронтенд-архитектура",
+    "status": "В эксплуатации",
+    "imageAlt": "Минималистичная геометрическая схема сборки двуязычных JSON-файлов в чистый статический сайт.",
+    "paragraphs": [
+      "Личные сайты часто обрастают базами данных, сложными плагинами и дорогим хостингом, из-за чего пропадает желание в них писать. Этот подход сводит публикацию к простым JSON-файлам через Pages CMS и статической сборке Vite.",
+      "Все тексты, характеристики проектов и заметки автоматически собираются в чистые HTML, CSS и JS файлы при каждом сохранении в GitHub.",
+      "Никаких трекеров, лишних запросов и задержек сервера — мгновенная загрузка на GitHub Pages."
+    ],
+    "specs": [
+      { "label": "Стек", "value": "React, TypeScript, Vite, Tailwind CSS" },
+      { "label": "CMS", "value": "Pages CMS (.pages.yml + JSON)" },
+      { "label": "Хостинг", "value": "GitHub Pages через GitHub Actions" },
+      { "label": "Хранилище", "value": "localStorage только для языка и темы" }
+    ],
+    "outcome": "Поддерживает работу primalworkflow.com с удобным редактированием контента прямо в pagescms.org."
+  }
+}

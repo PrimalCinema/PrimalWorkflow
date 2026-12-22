@@ -1,0 +1,29 @@
+{
+  "slug": "designing-with-warm-amber-light",
+  "date": "2026-11-18",
+  "published": true,
+  "en": {
+    "title": "Why warm desk light changes how long you stay focused",
+    "tag": "Light",
+    "readTime": "3 min read",
+    "excerpt": "Lowering color temperature and shielding the bulb from direct sight turned late-evening studio sessions from tiring to quiet.",
+    "paragraphs": [
+      "For years I assumed bright overhead panels were the only way to keep a workbench legible. In practice, flat illumination removes every shadow cue that helps your eyes judge texture, depth, and surface edges.",
+      "Switching to a single shielded 2700K pool of light changed the pace of the room immediately. Your attention settles inside the illuminated area instead of bouncing between bright walls and dark monitors.",
+      "The same principle carries over to screen design: a charcoal canvas paired with restrained warm highlights demands less squinting than glowing neon accents stacked on pure black."
+    ],
+    "keyTakeaway": "Pool light where hands work, keep the light source out of direct view, and let shadow define the boundary of focus."
+  },
+  "ru": {
+    "title": "Почему тёплый настольный свет помогает дольше держать фокус",
+    "tag": "Свет",
+    "readTime": "3 мин",
+    "excerpt": "Снижение цветовой температуры и экранирование лампы превратили вечернюю работу в мастерской в спокойную сессию.",
+    "paragraphs": [
+      "Долгое время казалось, что яркий потолочный свет — лучший способ видеть детали на столе. На практике плоское освещение стирает полутени, по которым глаз считывает фактуру, глубину и кромки предметов.",
+      "Переход к одному направленному тёплому пятну 2700K сразу изменил ритм комнаты. Внимание само остаётся внутри освещённого круга и не разбегается по стенам.",
+      "Тот же принцип работает в интерфейсах: спокойный графитовый фон сдержанной температуры и мягкие янтарные акценты утомляют заметно меньше, чем резкий неон на чёрном."
+    ],
+    "keyTakeaway": "Собирайте свет там, где работают руки, прячьте источник от глаз и позволяйте тени задавать границу внимания."
+  }
+}

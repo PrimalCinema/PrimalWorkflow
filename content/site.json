@@ -1,0 +1,60 @@
+{
+  "domain": "primalworkflow.com",
+  "email": "hello@primalworkflow.com",
+  "githubUrl": "https://github.com/PrimalCinema/Primalworkflow",
+  "heroImage": "/uploads/hero-studio-desk.jpg",
+  "en": {
+    "heroKicker": "Independent Studio · primalworkflow.com",
+    "heroHeadline": "Quiet tools for focused work and honest light.",
+    "heroSubtitle": "PrimalWorkflow documents practical systems, custom lighting fixtures, and small software experiments built to strip friction out of everyday making.",
+    "heroImageCaption": "Workbench study — amber light, calibrated lens, and notes.",
+    "heroImageAlt": "Minimalist dark charcoal workbench illuminated by a blackened aluminum lamp casting warm amber light over a camera lens, brass caliper, and linen notebook.",
+    "aboutLead": "An independent studio notebook exploring how deliberate tools, calm lighting, and minimal systems shape everyday craft.",
+    "aboutBody": "PrimalWorkflow brings physical prototypes and digital utilities under one roof. Rather than chasing constant novelty, every project begins with a real friction point observed at the desk—too much glare, clumsy setup, noisy software—and works backward toward the quietest workable solution.",
+    "focusValue": "Workflows · Lighting · Tools · Field Notes",
+    "principles": [
+      {
+        "number": "01.",
+        "title": "Remove friction first",
+        "description": "Before adding a feature or layer, cut away the repeated steps, visual clutter, and fragile dependencies that slow down honest making."
+      },
+      {
+        "number": "02.",
+        "title": "Shape with light & material",
+        "description": "Good illumination and matte tactile surfaces lower fatigue. Digital screens and workshop fixtures follow the same rule of high-contrast calm."
+      },
+      {
+        "number": "03.",
+        "title": "Build to stay portable",
+        "description": "Plain markdown notes, static web builds, and modular aluminum jigs age gracefully—easy to repair, understand, and move anywhere."
+      }
+    ]
+  },
+  "ru": {
+    "heroKicker": "Независимая студия · primalworkflow.com",
+    "heroHeadline": "Тихие инструменты для работы и света.",
+    "heroSubtitle": "PrimalWorkflow — архив практичных рабочих процессов, световых приборов и небольших экспериментов, созданных чтобы убрать лишнее трение из повседневной работы.",
+    "heroImageCaption": "Этюд рабочего стола — тёплый локальный свет, калибровка оптики и заметки.",
+    "heroImageAlt": "Минималистичный тёмный рабочий стол из сланца, освещённый матовой чёрной лампой с тёплым янтарным светом: объектив, латунный штангенциркуль и блокнот.",
+    "aboutLead": "Независимый рабочий журнал о том, как продуманные инструменты, спокойный свет и минималистичные системы формируют ремесло.",
+    "aboutBody": "PrimalWorkflow объединяет физические прототипы и небольшие цифровые утилиты. Вместо погони за сложностью каждый проект начинается с конкретного неудобства за рабочим столом — лишних бликов, долгой подготовки или шумного интерфейса — и сводится к самому тихому рабочему решению.",
+    "focusValue": "Процессы · Свет · Инструменты · Заметки",
+    "principles": [
+      {
+        "number": "01.",
+        "title": "Сначала убирать трение",
+        "description": "Прежде чем добавлять новую функцию, важно сократить повторяющиеся шаги, визуальный шум и хрупкие зависимости."
+      },
+      {
+        "number": "02.",
+        "title": "Свет и честный материал",
+        "description": "Хорошее освещение и матовые поверхности снижают усталость. Тёмный экран и настольная оснастка подчиняются одному правилу спокойного контраста."
+      },
+      {
+        "number": "03.",
+        "title": "Строить надолго и просто",
+        "description": "Простые тексты, статическая сборка и модульные алюминиевые узлы легко обслуживать, понимать и переносить без привязки к платформам."
+      }
+    ]
+  }
+}
