@@ -339,11 +339,11 @@ content:
           - name: availability
             label: Availability (optional)
             type: string
-            description: Например: В наличии, Малая серия, Под заказ
+            description: 'Например: В наличии, Малая серия, Под заказ'
           - name: price
             label: Price (optional)
             type: string
-            description: Например: 18 000 ₽ или от 12 000 ₽
+            description: 'Например: 18 000 ₽ или от 12 000 ₽'
           - name: imageAlt
             label: Image Alt Text
             type: string
