@@ -1,17 +1,18 @@
 import React from 'react';
-import { ArrowDownRight } from 'lucide-react';
-import type { TranslationDictionary } from '../i18n/translations';
+import { ArrowRight } from 'lucide-react';
+import type { PageRoute, TranslationDictionary } from '../i18n/translations';
 import { SafeImage } from './SafeImage';
 
 interface HeroProps {
   t: TranslationDictionary['hero'];
+  onNavigate: (route: PageRoute) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ t }) => {
+export const Hero: React.FC<HeroProps> = ({ t, onNavigate }) => {
   return (
     <section
       id="home"
-      className="relative scroll-mt-16 pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28"
+      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
@@ -32,24 +33,26 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="#projects"
+              <button
+                type="button"
+                onClick={() => onNavigate('projects')}
                 className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 <span>{t.primaryCta}</span>
-                <ArrowDownRight className="h-4 w-4" strokeWidth={2} />
-              </a>
+                <ArrowRight className="h-4 w-4" strokeWidth={2} />
+              </button>
 
-              <a
-                href="#about"
+              <button
+                type="button"
+                onClick={() => onNavigate('about')}
                 className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-line-strong px-6 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
                 {t.secondaryCta}
-              </a>
+              </button>
             </div>
           </div>
 
-          {/* Right studio photograph */}
+          {/* Right dark atmospheric studio photograph */}
           <figure className="flex flex-col lg:col-span-6">
             <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-line bg-surface">
               <SafeImage
@@ -60,9 +63,11 @@ export const Hero: React.FC<HeroProps> = ({ t }) => {
                 className="h-full w-full object-cover object-center"
               />
             </div>
-            <figcaption className="mt-3 text-balance font-mono text-[11px] leading-relaxed text-subtle">
-              {t.imageCaption}
-            </figcaption>
+            {t.imageCaption && (
+              <figcaption className="mt-3 text-balance font-mono text-[11px] leading-relaxed text-subtle">
+                {t.imageCaption}
+              </figcaption>
+            )}
           </figure>
         </div>
       </div>

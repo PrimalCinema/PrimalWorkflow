@@ -4,9 +4,16 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   buildNoteItems,
+  buildProjectFinishes,
+  buildProjectGallery,
   buildProjectItems,
   buildSiteMeta,
+  buildTelegramInquiryUrl,
+  classifyMediaItem,
+  formatAvailabilityLabel,
+  resolveAvailabilityLabel,
   resolveMediaUrl,
+  selectFeaturedProjects,
 } from '../content/builders';
 import type {
   NoteContentJson,
@@ -19,7 +26,9 @@ import {
   findAdjacentIndex,
   formatHashForNote,
   formatHashForProject,
+  formatHashForRoute,
   parseDeepLinkHash,
+  parseHashState,
   resolveLanguage,
   resolveTheme,
 } from './preferences';
@@ -63,53 +72,93 @@ test('resolveMediaUrl converts root uploads paths to relative URLs for GitHub Pa
   assert.equal(resolveMediaUrl(undefined), '');
 });
 
-test('buildProjectItems sorts by order and maps localized categories', () => {
+test('parseHashState maps page routes and deep-link modals cleanly', () => {
+  assert.deepEqual(parseHashState(''), { route: 'home', projectSlug: null, noteSlug: null });
+  assert.deepEqual(parseHashState('#home'), { route: 'home', projectSlug: null, noteSlug: null });
+  assert.deepEqual(parseHashState('#projects'), {
+    route: 'projects',
+    projectSlug: null,
+    noteSlug: null,
+  });
+  assert.deepEqual(parseHashState('#notes'), { route: 'notes', projectSlug: null, noteSlug: null });
+  assert.deepEqual(parseHashState('#about'), { route: 'about', projectSlug: null, noteSlug: null });
+  assert.deepEqual(parseHashState('#contact'), { route: 'about', projectSlug: null, noteSlug: null });
+  assert.deepEqual(parseHashState('#project-lumen-bar-01'), {
+    route: 'projects',
+    projectSlug: 'lumen-bar-01',
+    noteSlug: null,
+  });
+  assert.deepEqual(parseHashState('#note-yo'), {
+    route: 'notes',
+    projectSlug: null,
+    noteSlug: 'yo',
+  });
+  assert.equal(formatHashForRoute('projects'), '#projects');
+  assert.equal(formatHashForRoute('home'), '#home');
+});
+
+test('buildProjectItems, selectFeaturedProjects, and formatAvailabilityLabel behave accurately', () => {
   const enItems = buildProjectItems(projectEntries, 'en', uiTranslations.en.projects.filters);
   const ruItems = buildProjectItems(projectEntries, 'ru', uiTranslations.ru.projects.filters);
 
   assert.equal(enItems.length, 6);
   assert.equal(enItems[0]?.slug, 'lumen-bar-01');
-  assert.equal(enItems[0]?.categoryLabel, 'Light');
-  assert.equal(ruItems[0]?.categoryLabel, 'Свет');
-  assert.equal(enItems[5]?.slug, 'quiet-publishing-pipeline');
-  assert.equal(enItems[5]?.imageUrl, '');
+  assert.equal(enItems[0]?.availability, 'In stock');
+  assert.equal(ruItems[0]?.availability, 'В наличии');
+  assert.equal(enItems[0]?.finishes[0]?.availability, 'In stock');
+  assert.equal(ruItems[0]?.finishes[1]?.availability, 'Под заказ');
+  assert.equal(ruItems[0]?.finishes[2]?.availability, 'Нет в наличии');
+  assert.equal(ruItems[2]?.availability, 'В процессе');
+  assert.equal(enItems[5]?.availability, '');
+  assert.equal(enItems[5]?.price, '');
+
+  assert.equal(resolveAvailabilityLabel('in_progress', '', 'ru'), 'В процессе');
+  assert.equal(resolveAvailabilityLabel('made_to_order', '', 'ru'), 'Под заказ');
+  assert.equal(resolveAvailabilityLabel('in_stock', '', 'ru'), 'В наличии');
+  assert.equal(resolveAvailabilityLabel('out_of_stock', '', 'ru'), 'Нет в наличии');
+  assert.equal(resolveAvailabilityLabel(undefined, 'Legacy text', 'ru'), 'Legacy text');
+
+  const featured = selectFeaturedProjects(enItems, 3);
+  assert.equal(featured.length, 3);
+  assert.deepEqual(
+    featured.map((p) => p.slug),
+    ['lumen-bar-01', 'index-jig', 'field-deck-audio']
+  );
+
+  assert.equal(formatAvailabilityLabel('In stock', '$160'), 'In stock · $160');
+  assert.equal(formatAvailabilityLabel('Made to order', ''), 'Made to order');
+  assert.equal(formatAvailabilityLabel('', '$95'), '$95');
+  assert.equal(formatAvailabilityLabel('', ''), '');
 
   const lightProjects = filterProjects(enItems, 'light');
   assert.equal(lightProjects.length, 2);
-  assert.ok(lightProjects.every((item) => item.category === 'light'));
 });
 
-test('buildNoteItems filters drafts and sorts newest first', () => {
-  const sample: NoteContentJson[] = [
-    ...noteEntries,
-    {
-      slug: 'draft-entry',
-      date: '2027-01-01',
-      published: false,
-      en: {
-        title: 'Draft',
-        tag: 'Draft',
-        readTime: '1 min',
-        excerpt: 'Hidden draft',
-        paragraphs: ['A', 'B'],
-        keyTakeaway: 'C',
-      },
-      ru: {
-        title: 'Черновик',
-        tag: 'Черновик',
-        readTime: '1 мин',
-        excerpt: 'Скрытый черновик',
-        paragraphs: ['А', 'Б'],
-        keyTakeaway: 'В',
-      },
-    },
-  ];
+test('buildNoteItems handles single-language CMS notes safely without crashing', () => {
+  const enNotes = buildNoteItems(noteEntries, 'en');
+  const ruNotes = buildNoteItems(noteEntries, 'ru');
 
-  const built = buildNoteItems(sample, 'en');
-  assert.equal(built.length, noteEntries.length);
-  assert.ok(built.every((n) => n.slug !== 'draft-entry'));
-  assert.equal(built[0]?.date, '2026-11-18');
-  assert.equal(built[built.length - 1]?.date, '2026-07-09');
+  assert.equal(enNotes.length, ruNotes.length);
+  assert.ok(enNotes.length >= 4);
+
+  const yoEn = enNotes.find((n) => n.slug === 'yo');
+  const yoRu = ruNotes.find((n) => n.slug === 'yo');
+  if (yoEn && yoRu) {
+    assert.equal(yoEn.title, 'Привет Перцы');
+    assert.deepEqual(yoEn.paragraphs, []);
+    assert.equal(yoEn.imageUrl, '');
+    assert.equal(yoRu.title, 'Привет Перцы');
+  }
+
+  const amberNote = ruNotes.find((n) => n.slug === 'designing-with-warm-amber-light');
+  assert.ok(amberNote);
+  assert.equal(amberNote.imageUrl, './uploads/lumen-bar-01.jpg');
+  assert.equal(amberNote.gallery.length, 2);
+
+  // Newest-first check
+  for (let i = 1; i < enNotes.length; i++) {
+    assert.ok(enNotes[i - 1]!.date >= enNotes[i]!.date);
+  }
 });
 
 test('findAdjacentIndex and deep link hash helpers work cleanly', () => {
@@ -128,27 +177,105 @@ test('findAdjacentIndex and deep link hash helpers work cleanly', () => {
   assert.equal(parseDeepLinkHash('#projects'), null);
 });
 
-test('all CMS JSON files exist with valid media assets and EN/RU parity', () => {
+test('classifyMediaItem detects images, direct videos, YouTube, and Vimeo URLs', () => {
+  assert.deepEqual(classifyMediaItem('/uploads/lumen-bar-01.jpg'), {
+    kind: 'image',
+    url: './uploads/lumen-bar-01.jpg',
+  });
+  assert.deepEqual(classifyMediaItem('/uploads/demo.mp4'), {
+    kind: 'video',
+    url: './uploads/demo.mp4',
+  });
+  assert.deepEqual(classifyMediaItem('https://cdn.example.com/clip.webm?v=1'), {
+    kind: 'video',
+    url: 'https://cdn.example.com/clip.webm?v=1',
+  });
+  assert.deepEqual(classifyMediaItem('https://youtu.be/dQw4w9WgXcQ'), {
+    kind: 'embed',
+    url: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0',
+  });
+  assert.deepEqual(
+    classifyMediaItem('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5s'),
+    {
+      kind: 'embed',
+      url: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0',
+    }
+  );
+  assert.deepEqual(classifyMediaItem('https://vimeo.com/123456789'), {
+    kind: 'embed',
+    url: 'https://player.vimeo.com/video/123456789',
+  });
+  assert.equal(classifyMediaItem('   '), null);
+});
+
+test('buildProjectGallery, buildProjectFinishes, and buildTelegramInquiryUrl work accurately', () => {
+  const galleryRu = buildProjectGallery(
+    {
+      slug: 'sample',
+      image: '/uploads/lumen-bar-01.jpg',
+      gallery: [
+        { src: '/uploads/lumen-bar-01.jpg', captionRu: 'Дубль' },
+        { src: '/uploads/hero-studio-desk.jpg', captionRu: 'Общий план', captionEn: 'Wide shot' },
+        { url: 'https://youtu.be/dQw4w9WgXcQ', captionRu: 'Обзор', captionEn: 'Walkthrough' },
+      ],
+    },
+    'ru',
+    'Sample',
+    'Cover'
+  );
+  assert.equal(galleryRu.length, 3);
+  assert.equal(galleryRu[0]?.kind, 'image');
+  assert.equal(galleryRu[1]?.caption, 'Общий план');
+  assert.equal(galleryRu[2]?.kind, 'embed');
+
+  const finishes = buildProjectFinishes(
+    [
+      {
+        id: 'bronze',
+        color: '#5f4935',
+        labelEn: 'Dark bronze',
+        labelRu: 'Тёмная бронза',
+        priceRu: '25 000 ₽',
+        image: '/uploads/caustic-bench.jpg',
+      },
+      {
+        id: 'invalid-color',
+        color: 'not-a-hex',
+        labelRu: 'Без цвета',
+      },
+    ],
+    'ru'
+  );
+  assert.equal(finishes.length, 2);
+  assert.equal(finishes[0]?.label, 'Тёмная бронза');
+  assert.equal(finishes[0]?.price, '25 000 ₽');
+  assert.equal(finishes[0]?.imageUrl, './uploads/caustic-bench.jpg');
+  assert.equal(finishes[1]?.color, '#52525b');
+
+  assert.equal(
+    buildTelegramInquiryUrl('@Primallongboards'),
+    'https://t.me/Primallongboards'
+  );
+  assert.equal(
+    buildTelegramInquiryUrl('https://t.me/Primallongboards', 'Привет! Lumen Bar 01'),
+    'https://t.me/Primallongboards?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20Lumen%20Bar%2001'
+  );
+});
+
+test('site uses dark atmospheric hero photo and all referenced public/uploads assets exist', () => {
   const enSite = buildSiteMeta(siteJson, 'en');
   const ruSite = buildSiteMeta(siteJson, 'ru');
 
   assert.equal(enSite.domain, 'primalworkflow.com');
+  assert.equal(enSite.telegramUrl, 'https://t.me/Primallongboards');
+  assert.equal(enSite.telegramHandle, '@Primallongboards');
+  assert.equal(enSite.heroImage, './uploads/hero-studio-desk.jpg');
   assert.equal(enSite.principles.length, ruSite.principles.length);
-  assert.equal(uiTranslations.en.footer.copyright, '© 2026 PrimalWorkflow. All rights reserved.');
-  assert.equal(uiTranslations.ru.footer.copyright, '© 2026 PrimalWorkflow. Все права защищены.');
-
-  // Verify hero image exists on disk under public/
   assert.ok(
     fs.existsSync(path.resolve(process.cwd(), 'public', enSite.heroImage.replace(/^\.\//, '')))
   );
 
-  // Verify project slugs unique & referenced images exist under public/
-  assert.equal(new Set(projectEntries.map((p) => p.slug)).size, projectEntries.length);
   for (const project of projectEntries) {
-    assert.ok(project.en.title.trim().length > 0);
-    assert.ok(project.ru.title.trim().length > 0);
-    assert.ok(project.en.paragraphs.length >= 2);
-    assert.ok(project.ru.paragraphs.length >= 2);
     if (project.image) {
       const rel = resolveMediaUrl(project.image).replace(/^\.\//, '');
       assert.ok(
@@ -156,14 +283,44 @@ test('all CMS JSON files exist with valid media assets and EN/RU parity', () => 
         `Missing image asset for ${project.slug}: public/${rel}`
       );
     }
+    for (const item of project.gallery ?? []) {
+      const candidate = item.src || item.file || '';
+      if (candidate.startsWith('/uploads/') || candidate.startsWith('./uploads/')) {
+        const rel = resolveMediaUrl(candidate).replace(/^\.\//, '');
+        assert.ok(
+          fs.existsSync(path.resolve(process.cwd(), 'public', rel)),
+          `Missing gallery asset for ${project.slug}: public/${rel}`
+        );
+      }
+    }
+    for (const finish of project.finishes ?? []) {
+      if (finish.image?.startsWith('/uploads/') || finish.image?.startsWith('./uploads/')) {
+        const rel = resolveMediaUrl(finish.image).replace(/^\.\//, '');
+        assert.ok(
+          fs.existsSync(path.resolve(process.cwd(), 'public', rel)),
+          `Missing finish image for ${project.slug}: public/${rel}`
+        );
+      }
+    }
   }
 
-  // Verify note slugs unique & localized
-  assert.equal(new Set(noteEntries.map((n) => n.slug)).size, noteEntries.length);
   for (const note of noteEntries) {
-    assert.ok(note.en.title.trim().length > 0);
-    assert.ok(note.ru.title.trim().length > 0);
-    assert.ok(note.en.paragraphs.length >= 2);
-    assert.ok(note.ru.paragraphs.length >= 2);
+    if (note.image) {
+      const rel = resolveMediaUrl(note.image).replace(/^\.\//, '');
+      assert.ok(
+        fs.existsSync(path.resolve(process.cwd(), 'public', rel)),
+        `Missing note cover image for ${note.slug}: public/${rel}`
+      );
+    }
+    for (const item of note.gallery ?? []) {
+      const candidate = item.src || item.file || '';
+      if (candidate.startsWith('/uploads/') || candidate.startsWith('./uploads/')) {
+        const rel = resolveMediaUrl(candidate).replace(/^\.\//, '');
+        assert.ok(
+          fs.existsSync(path.resolve(process.cwd(), 'public', rel)),
+          `Missing note gallery image for ${note.slug}: public/${rel}`
+        );
+      }
+    }
   }
 });

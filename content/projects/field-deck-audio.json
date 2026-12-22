@@ -3,12 +3,31 @@
   "category": "tools",
   "year": "2025",
   "order": 3,
+  "featured": true,
+  "availabilityStatus": "in_progress",
   "image": "/uploads/field-deck.jpg",
+  "finishes": [
+    {
+      "id": "charcoal",
+      "color": "#22252a",
+      "labelEn": "Charcoal",
+      "labelRu": "Графит",
+      "availabilityStatus": "in_progress"
+    },
+    {
+      "id": "sand-oxide",
+      "color": "#8c8170",
+      "labelEn": "Sand oxide",
+      "labelRu": "Песочный оксид",
+      "availabilityStatus": "made_to_order"
+    }
+  ],
   "en": {
     "title": "Field Deck Concept",
     "summary": "Tactile two-channel audio recorder study built around physical dials and an amber monochrome meter.",
     "role": "Product Concept & UI",
     "status": "Exploratory Study",
+    "availability": "On request",
     "imageAlt": "Compact dark charcoal anodized aluminum field audio recorder with four machined rotary knobs and a subtle amber waveform screen.",
     "paragraphs": [
       "Touchscreens fail in cold weather and demand visual attention while recording. Field Deck reimagines a pocket voice and room-tone recorder with four oversized aluminum controls dedicated to record, stop, monitor, and gain.",
@@ -28,6 +47,7 @@
     "summary": "Портативный двухканальный рекордер с физическими энкодерами и спокойным янтарным OLED-экраном.",
     "role": "Концепт и интерфейс",
     "status": "Исследовательский макет",
+    "availability": "Под заказ",
     "imageAlt": "Компактный полевой аудиорекордер в тёмном анодированном корпусе с четырьмя металлическими ручками и янтарной осциллограммой.",
     "paragraphs": [
       "Сенсорные экраны плохо ведут себя на холоде и постоянно требуют взгляда. Field Deck переосмысливает карманный рекордер через четыре крупные алюминиевые ручки: запись, стоп, мониторинг и усиление.",

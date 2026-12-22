@@ -21,6 +21,14 @@ export const Footer: React.FC<FooterProps> = ({ t }) => {
           className="flex flex-wrap items-center gap-6 font-mono text-xs"
         >
           <a
+            href={t.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted transition-colors duration-150 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          >
+            {t.telegram}
+          </a>
+          <a
             href={t.githubUrl}
             target="_blank"
             rel="noopener noreferrer"

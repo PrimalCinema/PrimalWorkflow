@@ -2,19 +2,24 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { HomePage } from './components/HomePage';
 import { NoteModal } from './components/NoteModal';
 import { NotesSection } from './components/NotesSection';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { getDictionary } from './content/loader';
-import type { Language, ProjectCategory } from './i18n/translations';
+import type {
+  Language,
+  PageRoute,
+  ProjectCategory,
+} from './i18n/translations';
 import {
   STORAGE_KEYS,
   findAdjacentIndex,
   formatHashForNote,
   formatHashForProject,
-  parseDeepLinkHash,
+  formatHashForRoute,
+  parseHashState,
   resolveLanguage,
   resolveTheme,
   type Theme,
@@ -35,9 +40,15 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(() =>
     resolveTheme(readStoredValue(STORAGE_KEYS.theme))
   );
+  const [activeRoute, setActiveRoute] = useState<PageRoute>(() =>
+    typeof window !== 'undefined' ? parseHashState(window.location.hash).route : 'home'
+  );
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
+  const [inquiryProjectTitle, setInquiryProjectTitle] = useState<string | null>(
+    null
+  );
 
   const dict = useMemo(() => getDictionary(language), [language]);
 
@@ -68,29 +79,27 @@ export default function App() {
     }
   }, [theme]);
 
-  // Restore deep link modal if URL hash references a project or note
+  // Sync active page and deep-link modals with browser URL hash
   useEffect(() => {
     const applyHash = () => {
-      const parsed = parseDeepLinkHash(window.location.hash);
-      if (!parsed) {
-        return;
-      }
-      if (parsed.type === 'project') {
+      const parsed = parseHashState(window.location.hash);
+      setActiveRoute(parsed.route);
+
+      if (parsed.projectSlug) {
         const match = dict.projects.items.find(
-          (item) => item.slug === parsed.slug
+          (item) => item.slug === parsed.projectSlug
         );
-        if (match) {
-          setSelectedNoteId(null);
-          setSelectedProjectId(match.id);
-        }
-      } else {
+        setSelectedNoteId(null);
+        setSelectedProjectId(match?.id ?? null);
+      } else if (parsed.noteSlug) {
         const match = dict.notes.items.find(
-          (item) => item.slug === parsed.slug
+          (item) => item.slug === parsed.noteSlug
         );
-        if (match) {
-          setSelectedProjectId(null);
-          setSelectedNoteId(match.id);
-        }
+        setSelectedProjectId(null);
+        setSelectedNoteId(match?.id ?? null);
+      } else {
+        setSelectedProjectId(null);
+        setSelectedNoteId(null);
       }
     };
 
@@ -98,6 +107,17 @@ export default function App() {
     window.addEventListener('hashchange', applyHash);
     return () => window.removeEventListener('hashchange', applyHash);
   }, [dict.projects.items, dict.notes.items]);
+
+  const navigateTo = useCallback((route: PageRoute) => {
+    setSelectedProjectId(null);
+    setSelectedNoteId(null);
+    setActiveRoute(route);
+    const nextHash = formatHashForRoute(route);
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   const selectedProject = useMemo(
     () =>
@@ -124,9 +144,9 @@ export default function App() {
   const closeProject = useCallback(() => {
     setSelectedProjectId(null);
     if (window.location.hash.startsWith('#project-')) {
-      window.history.replaceState(null, '', window.location.pathname);
+      window.history.replaceState(null, '', formatHashForRoute(activeRoute));
     }
-  }, []);
+  }, [activeRoute]);
 
   const navigateProject = useCallback(
     (direction: -1 | 1) => {
@@ -153,9 +173,9 @@ export default function App() {
   const closeNote = useCallback(() => {
     setSelectedNoteId(null);
     if (window.location.hash.startsWith('#note-')) {
-      window.history.replaceState(null, '', window.location.pathname);
+      window.history.replaceState(null, '', formatHashForRoute(activeRoute));
     }
-  }, []);
+  }, [activeRoute]);
 
   const navigateNote = useCallback(
     (direction: -1 | 1) => {
@@ -173,42 +193,77 @@ export default function App() {
     [dict.notes.items, selectedNoteId]
   );
 
+  const handleProjectInquiry = useCallback(
+    (projectTitle: string) => {
+      setInquiryProjectTitle(projectTitle);
+      setSelectedProjectId(null);
+      setActiveRoute('about');
+      window.history.pushState(null, '', formatHashForRoute('about'));
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    []
+  );
+
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink transition-colors duration-200">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink transition-colors duration-200">
       <Header
         t={dict.nav}
+        activeRoute={activeRoute}
+        onNavigate={navigateTo}
         language={language}
         onLanguageChange={setLanguage}
         theme={theme}
         onThemeToggle={toggleTheme}
       />
 
-      <main>
-        <Hero t={dict.hero} />
-        <ProjectsSection
-          t={dict.projects}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-          onSelectProject={(project) => openProject(project.id, project.slug)}
-        />
-        <NotesSection
-          t={dict.notes}
-          onSelectNote={(note) => openNote(note.id, note.slug)}
-        />
-        <AboutSection t={dict.about} />
+      <main className="flex-1">
+        {activeRoute === 'home' && (
+          <HomePage
+            dict={dict}
+            onNavigate={navigateTo}
+            onSelectProject={(project) => openProject(project.id, project.slug)}
+            onSelectNote={(note) => openNote(note.id, note.slug)}
+          />
+        )}
+
+        {activeRoute === 'projects' && (
+          <ProjectsSection
+            t={dict.projects}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            onSelectProject={(project) => openProject(project.id, project.slug)}
+          />
+        )}
+
+        {activeRoute === 'notes' && (
+          <NotesSection
+            t={dict.notes}
+            onSelectNote={(note) => openNote(note.id, note.slug)}
+          />
+        )}
+
+        {activeRoute === 'about' && (
+          <AboutSection
+            t={dict.about}
+            inquiryProjectTitle={inquiryProjectTitle}
+            onClearInquiry={() => setInquiryProjectTitle(null)}
+          />
+        )}
       </main>
 
       <Footer t={dict.footer} />
 
       <ProjectModal
         project={selectedProject}
+        telegramUrl={dict.about.telegramUrl}
         labels={dict.projects.modal}
         onClose={closeProject}
         onNavigate={navigateProject}
+        onInquire={handleProjectInquiry}
       />
 
       <NoteModal

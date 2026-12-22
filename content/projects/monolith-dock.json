@@ -3,12 +3,15 @@
   "category": "tools",
   "year": "2024",
   "order": 4,
+  "availabilityStatus": "made_to_order",
   "image": "/uploads/monolith-dock.jpg",
   "en": {
     "title": "Monolith Desk Block",
     "summary": "Smoked walnut and blackened steel vertical stand that keeps drives, cables, and daily pen anchored.",
     "role": "Material Study & Fabrication",
     "status": "Daily Studio Object",
+    "availability": "Made to order",
+    "price": "$120",
     "imageAlt": "Minimalist vertical desk dock made of smoked walnut wood and blackened steel holding a matte black pen and aluminum SSD drive in warm window light.",
     "paragraphs": [
       "External SSDs and braided cables tend to migrate across a desk until they vanish behind a monitor. Monolith condenses daily essentials into a compact vertical footprint weighed down by a blackened steel spine.",
@@ -28,6 +31,8 @@
     "summary": "Вертикальный органайзер из копчёного ореха и чернёной стали для дисков, кабелей и рабочей ручки.",
     "role": "Материаловедение и сборка",
     "status": "Объект в работе",
+    "availability": "Под заказ",
+    "price": "11 000 ₽",
     "imageAlt": "Минималистичная вертикальная подставка из тёмного ореха и чернёной стали с чёрной ручкой и алюминиевым SSD в тёплом свете окна.",
     "paragraphs": [
       "Внешние SSD и провода быстро расползаются по столу и падают за его край. Monolith собирает ежедневные мелочи в узкий вертикальный объём с тяжёлым стальным основанием.",

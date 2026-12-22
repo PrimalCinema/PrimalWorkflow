@@ -1,4 +1,4 @@
-import type { Language, ProjectCategory, ProjectItem } from '../i18n/translations';
+import type { Language, PageRoute, ProjectCategory, ProjectItem } from '../i18n/translations';
 
 export type Theme = 'dark' | 'light';
 
@@ -42,6 +42,10 @@ export function findAdjacentIndex(
   return (currentIndex + direction + length) % length;
 }
 
+export function formatHashForRoute(route: PageRoute): string {
+  return route === 'home' ? '#home' : `#${route}`;
+}
+
 export function formatHashForProject(slug: string): string {
   return `#project-${encodeURIComponent(slug)}`;
 }
@@ -50,17 +54,45 @@ export function formatHashForNote(slug: string): string {
   return `#note-${encodeURIComponent(slug)}`;
 }
 
+export function parseHashState(
+  hash: string
+): {
+  route: PageRoute;
+  projectSlug: string | null;
+  noteSlug: string | null;
+} {
+  const cleaned = hash.trim().toLowerCase();
+  if (cleaned === '#projects') {
+    return { route: 'projects', projectSlug: null, noteSlug: null };
+  }
+  if (cleaned === '#notes') {
+    return { route: 'notes', projectSlug: null, noteSlug: null };
+  }
+  if (cleaned === '#about' || cleaned === '#contact') {
+    return { route: 'about', projectSlug: null, noteSlug: null };
+  }
+  if (cleaned.startsWith('#project-')) {
+    const rawSlug = hash.trim().slice('#project-'.length);
+    const slug = decodeURIComponent(rawSlug);
+    return { route: 'projects', projectSlug: slug || null, noteSlug: null };
+  }
+  if (cleaned.startsWith('#note-')) {
+    const rawSlug = hash.trim().slice('#note-'.length);
+    const slug = decodeURIComponent(rawSlug);
+    return { route: 'notes', projectSlug: null, noteSlug: slug || null };
+  }
+  return { route: 'home', projectSlug: null, noteSlug: null };
+}
+
 export function parseDeepLinkHash(
   hash: string
 ): { type: 'project' | 'note'; slug: string } | null {
-  const cleaned = hash.trim();
-  if (cleaned.startsWith('#project-')) {
-    const slug = decodeURIComponent(cleaned.slice('#project-'.length));
-    return slug ? { type: 'project', slug } : null;
+  const parsed = parseHashState(hash);
+  if (parsed.projectSlug) {
+    return { type: 'project', slug: parsed.projectSlug };
   }
-  if (cleaned.startsWith('#note-')) {
-    const slug = decodeURIComponent(cleaned.slice('#note-'.length));
-    return slug ? { type: 'note', slug } : null;
+  if (parsed.noteSlug) {
+    return { type: 'note', slug: parsed.noteSlug };
   }
   return null;
 }

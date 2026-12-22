@@ -1,8 +1,10 @@
 {
   "domain": "primalworkflow.com",
   "email": "hello@primalworkflow.com",
+  "telegramUrl": "https://t.me/Primallongboards",
+  "telegramHandle": "@Primallongboards",
   "githubUrl": "https://github.com/PrimalCinema/Primalworkflow",
-  "heroImage": "/uploads/unsloth-20261210-144401-2131212251.jpg",
+  "heroImage": "/uploads/hero-studio-desk.jpg",
   "en": {
     "heroKicker": "Independent Studio · primalworkflow.com",
     "heroHeadline": "Quiet tools for focused work and honest light.",

@@ -3,6 +3,7 @@ import {
   buildNoteItems,
   buildProjectItems,
   buildSiteMeta,
+  selectFeaturedProjects,
 } from './builders';
 import type {
   Language,
@@ -29,6 +30,8 @@ const noteEntries = Object.values(noteModules).map((mod) => mod.default);
 export function getDictionary(language: Language): TranslationDictionary {
   const ui = uiTranslations[language];
   const site = buildSiteMeta(siteData, language);
+  const allProjects = buildProjectItems(projectEntries, language, ui.projects.filters);
+  const allNotes = buildNoteItems(noteEntries, language);
 
   return {
     meta: ui.meta,
@@ -43,19 +46,25 @@ export function getDictionary(language: Language): TranslationDictionary {
       imageAlt: site.heroImageAlt,
       imageCaption: site.heroImageCaption,
     },
+    home: ui.home,
     projects: {
       ...ui.projects,
-      items: buildProjectItems(projectEntries, language, ui.projects.filters),
+      items: allProjects,
+      featuredItems: selectFeaturedProjects(allProjects, 3),
     },
     notes: {
       ...ui.notes,
-      items: buildNoteItems(noteEntries, language),
+      items: allNotes,
+      latestItems: allNotes.slice(0, 3),
     },
     about: {
-      sectionTitle: ui.about.sectionTitle,
+      ...ui.about,
       lead: site.aboutLead,
       body: site.aboutBody,
       principles: site.principles,
+      telegramUrl: site.telegramUrl,
+      telegramHandle: site.telegramHandle,
+      githubUrl: site.githubUrl,
       colophon: {
         domainLabel: ui.about.colophon.domainLabel,
         domain: site.domain,
@@ -67,6 +76,7 @@ export function getDictionary(language: Language): TranslationDictionary {
     },
     footer: {
       ...ui.footer,
+      telegramUrl: site.telegramUrl,
       githubUrl: site.githubUrl,
       emailAddress: site.email,
     },

@@ -3,12 +3,14 @@
   "category": "light",
   "year": "2025",
   "order": 5,
+  "availabilityStatus": "in_progress",
   "image": "/uploads/caustic-bench.jpg",
   "en": {
     "title": "Caustic Study Bench",
     "summary": "Mini optical rail experiments mapping how narrow tungsten beams break across raw volcanic stone.",
     "role": "Optical Experimentation",
     "status": "Ongoing Series",
+    "availability": "Small batch",
     "imageAlt": "Solid optical glass prism on a matte black rail mount casting a sharp warm amber caustic pattern across dark volcanic stone.",
     "paragraphs": [
       "Understanding light means observing it directly without diffusers hiding every edge. This tabletop optical bench uses standard dovetail rails, raw BK7 glass prisms, and a collimated halogen source.",
@@ -28,6 +30,7 @@
     "summary": "Серия настольных экспериментов с преломлением узкого тёплого луча на необработанном вулканическом сланце.",
     "role": "Световые эксперименты",
     "status": "Продолжающаяся серия",
+    "availability": "Малая серия",
     "imageAlt": "Стеклянная оптическая призма на чёрной рельсовой стойке, создающая тёплый янтарный узор каустики на тёмном камне.",
     "paragraphs": [
       "Чтобы чувствовать свет, важно наблюдать его напрямую — без рассеивателей, прячущих форму тени. Этот компактный стенд собран на стандартном оптическом рельсе со стеклянными призмами BK7 и узким галогенным пучком.",

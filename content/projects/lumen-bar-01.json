@@ -3,12 +3,60 @@
   "category": "light",
   "year": "2026",
   "order": 1,
+  "featured": true,
+  "availabilityStatus": "in_stock",
   "image": "/uploads/lumen-bar-01.jpg",
+  "gallery": [
+    {
+      "src": "/uploads/hero-studio-desk.jpg",
+      "captionEn": "Desk lighting setup at 2700K over dark slate",
+      "captionRu": "Работа на столе: мягкий свет 2700K на тёмном сланце"
+    },
+    {
+      "src": "/uploads/caustic-bench.jpg",
+      "captionEn": "Optical baffle and warm spill test",
+      "captionRu": "Тест оптики и отсечки бликов"
+    }
+  ],
+  "finishes": [
+    {
+      "id": "black-anodized",
+      "color": "#1c1d20",
+      "labelEn": "Black anodized",
+      "labelRu": "Чёрный анодированный",
+      "availabilityStatus": "in_stock",
+      "priceEn": "$240",
+      "priceRu": "22 000 ₽",
+      "image": "/uploads/lumen-bar-01.jpg"
+    },
+    {
+      "id": "raw-aluminum",
+      "color": "#a8adb3",
+      "labelEn": "Brushed aluminum",
+      "labelRu": "Шлифованный алюминий",
+      "availabilityStatus": "made_to_order",
+      "priceEn": "$240",
+      "priceRu": "22 000 ₽",
+      "image": "/uploads/hero-studio-desk.jpg"
+    },
+    {
+      "id": "dark-bronze",
+      "color": "#5f4935",
+      "labelEn": "Dark bronze",
+      "labelRu": "Тёмная бронза",
+      "availabilityStatus": "out_of_stock",
+      "priceEn": "$270",
+      "priceRu": "25 000 ₽",
+      "image": "/uploads/caustic-bench.jpg"
+    }
+  ],
   "en": {
     "title": "Lumen Bar 01",
     "summary": "Linear anodized key light tuned to 2700K for calm desk sessions and low-glare overhead capture.",
     "role": "Industrial Design & Optics",
     "status": "Active Prototype",
+    "availability": "Small batch",
+    "price": "$240",
     "imageAlt": "Black anodized aluminum linear LED light bar resting on dark basalt stone with a recessed warm amber diffuser glow.",
     "paragraphs": [
       "Most studio LED bars prioritize raw lumen output over how a room feels after four hours of work. Lumen Bar 01 started as a reaction to harsh blue-white spill and noisy cooling fans.",
@@ -28,6 +76,8 @@
     "summary": "Линейный анодированный светильник 2700K для спокойной работы за столом и съёмки сверху без бликов.",
     "role": "Промдизайн и оптика",
     "status": "Активный прототип",
+    "availability": "Малая серия",
+    "price": "22 000 ₽",
     "imageAlt": "Чёрный анодированный линейный LED-светильник на тёмном базальтовом камне с мягким тёплым янтарным рассеивателем.",
     "paragraphs": [
       "Большинство студийных ламп гонятся за максимальной яркостью, забывая о том, как ощущается комната через четыре часа работы. Lumen Bar 01 появился как ответ на холодный заливающий свет и шумные кулеры.",

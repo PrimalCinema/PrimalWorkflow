@@ -3,12 +3,36 @@
   "category": "tools",
   "year": "2025",
   "order": 2,
+  "featured": true,
+  "availabilityStatus": "in_stock",
   "image": "/uploads/index-jig.jpg",
+  "finishes": [
+    {
+      "id": "graphite-brass",
+      "color": "#2f3338",
+      "labelEn": "Graphite + brass",
+      "labelRu": "Графит + латунь",
+      "availabilityStatus": "in_stock",
+      "priceEn": "$160",
+      "priceRu": "14 500 ₽"
+    },
+    {
+      "id": "silver-brass",
+      "color": "#9ca3ab",
+      "labelEn": "Silver + brass",
+      "labelRu": "Сталь + латунь",
+      "availabilityStatus": "made_to_order",
+      "priceEn": "$160",
+      "priceRu": "14 500 ₽"
+    }
+  ],
   "en": {
     "title": "Rotary Index Jig",
     "summary": "Compact CNC camera alignment plate with a knurled brass dial for repeatable macro framing.",
     "role": "CAD & Machining",
     "status": "Finished Build",
+    "availability": "In stock",
+    "price": "$160",
     "imageAlt": "Macro photograph of a precision CNC-milled graphite aluminum alignment plate featuring a knurled raw brass dial on dark felt.",
     "paragraphs": [
       "Photographing small physical prototypes at consistent angles usually turns into ten minutes of nudging tripod legs. This low-profile indexing plate clamps directly onto an Arca rail and introduces deterministic angular stops.",
@@ -28,6 +52,8 @@
     "summary": "Компактная ЧПУ-площадка с латунной ручкой для точного и повторяемого позиционирования камеры.",
     "role": "CAD и мехобработка",
     "status": "Готовое изделие",
+    "availability": "В наличии",
+    "price": "14 500 ₽",
     "imageAlt": "Макрофотография фрезерованной графитовой алюминиевой площадки с рифлёной латунной ручкой на тёмном войлоке.",
     "paragraphs": [
       "Съёмка небольших прототипов под одинаковыми углами обычно превращается в долгую возню со штативом. Эта низкопрофильная площадка крепится прямо на планку Arca и задаёт предсказуемый шаг поворота.",

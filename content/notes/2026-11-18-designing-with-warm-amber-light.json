@@ -2,6 +2,14 @@
   "slug": "designing-with-warm-amber-light",
   "date": "2026-11-18",
   "published": true,
+  "image": "/uploads/lumen-bar-01.jpg",
+  "gallery": [
+    {
+      "src": "/uploads/hero-studio-desk.jpg",
+      "captionEn": "Single 2700K pool lighting the workbench",
+      "captionRu": "Направленный тёплый свет 2700K на рабочем столе"
+    }
+  ],
   "en": {
     "title": "Why warm desk light changes how long you stay focused",
     "tag": "Light",

@@ -2,6 +2,8 @@ export type Language = 'en' | 'ru';
 
 export type ProjectCategory = 'all' | 'tools' | 'light' | 'experiments';
 
+export type PageRoute = 'home' | 'projects' | 'notes' | 'about';
+
 export interface PrincipleJson {
   number: string;
   title: string;
@@ -23,10 +25,12 @@ export interface SiteLocaleJson {
 export interface SiteContentJson {
   domain: string;
   email: string;
+  telegramUrl?: string;
+  telegramHandle?: string;
   githubUrl: string;
   heroImage: string;
-  en: SiteLocaleJson;
-  ru: SiteLocaleJson;
+  en?: Partial<SiteLocaleJson>;
+  ru?: Partial<SiteLocaleJson>;
 }
 
 export interface ProjectSpecJson {
@@ -34,25 +38,63 @@ export interface ProjectSpecJson {
   value: string;
 }
 
+export type MediaKind = 'image' | 'video' | 'embed';
+
+export interface ProjectMediaJson {
+  src?: string;
+  file?: string;
+  url?: string;
+  kind?: 'image' | 'video';
+  poster?: string;
+  caption?: string;
+  captionEn?: string;
+  captionRu?: string;
+}
+
+export type AvailabilityStatus =
+  | 'in_progress'
+  | 'made_to_order'
+  | 'in_stock'
+  | 'out_of_stock';
+
+export interface ProjectFinishJson {
+  id?: string;
+  color?: string;
+  labelEn?: string;
+  labelRu?: string;
+  availabilityStatus?: AvailabilityStatus;
+  availabilityEn?: string;
+  availabilityRu?: string;
+  priceEn?: string;
+  priceRu?: string;
+  image?: string;
+}
+
 export interface ProjectLocaleJson {
   title: string;
   summary: string;
-  role: string;
-  status: string;
-  imageAlt: string;
-  paragraphs: string[];
-  specs: ProjectSpecJson[];
-  outcome: string;
+  role?: string;
+  status?: string;
+  availability?: string;
+  price?: string;
+  imageAlt?: string;
+  paragraphs?: string[];
+  specs?: ProjectSpecJson[];
+  outcome?: string;
 }
 
 export interface ProjectContentJson {
   slug: string;
   category: Exclude<ProjectCategory, 'all'>;
-  year: string;
+  year?: string;
   order?: number;
+  featured?: boolean;
+  availabilityStatus?: AvailabilityStatus;
   image?: string;
-  en: ProjectLocaleJson;
-  ru: ProjectLocaleJson;
+  gallery?: ProjectMediaJson[];
+  finishes?: ProjectFinishJson[];
+  en?: Partial<ProjectLocaleJson>;
+  ru?: Partial<ProjectLocaleJson>;
 }
 
 export interface NoteLocaleJson {
@@ -60,14 +102,17 @@ export interface NoteLocaleJson {
   tag: string;
   readTime: string;
   excerpt: string;
-  paragraphs: string[];
-  keyTakeaway: string;
+  imageAlt?: string;
+  paragraphs?: string[];
+  keyTakeaway?: string;
 }
 
 export interface NoteContentJson {
   slug: string;
   date: string;
   published?: boolean;
-  en: NoteLocaleJson;
-  ru: NoteLocaleJson;
+  image?: string;
+  gallery?: ProjectMediaJson[];
+  en?: Partial<NoteLocaleJson>;
+  ru?: Partial<NoteLocaleJson>;
 }

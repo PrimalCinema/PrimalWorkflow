@@ -3,8 +3,8 @@ media:
   label: Media Library
   input: public/uploads
   output: /uploads
-  categories: [image]
-  extensions: [jpg, jpeg, png, webp, avif, svg]
+  categories: [image, video]
+  extensions: [jpg, jpeg, png, webp, avif, svg, mp4, webm, mov, m4v]
   rename: safe
 
 content:
@@ -23,6 +23,14 @@ content:
         label: Contact Email
         type: string
         required: true
+      - name: telegramUrl
+        label: Telegram URL
+        type: string
+        description: E.g. https://t.me/Primallongboards
+      - name: telegramHandle
+        label: Telegram Handle
+        type: string
+        description: E.g. @Primallongboards
       - name: githubUrl
         label: GitHub URL
         type: string
@@ -165,17 +173,101 @@ content:
             - name: experiments
               label: Experiments
       - name: year
-        label: Year
+        label: Year (optional)
         type: string
-        required: true
       - name: order
         label: Display Order
         type: number
         default: 10
+      - name: featured
+        label: Featured on Home
+        type: boolean
+        default: false
+        description: Show this project in the 3-card preview on the Home page.
+      - name: availabilityStatus
+        label: Availability Status
+        type: select
+        options:
+          values:
+            - name: in_progress
+              label: In progress / В процессе
+            - name: made_to_order
+              label: Made to order / Под заказ
+            - name: in_stock
+              label: In stock / В наличии
+            - name: out_of_stock
+              label: Out of stock / Нет в наличии
+        description: Shown on the card photo and as default status inside the project.
       - name: image
-        label: Preview Image
+        label: Cover Image
         type: image
-        description: Leave empty to display the built-in workflow schematic graphic.
+        description: Main card thumbnail. Leave empty to display the built-in schematic graphic.
+      - name: gallery
+        label: Gallery (Photos & Videos)
+        type: object
+        list: true
+        description: Add multiple photos, uploaded videos (.mp4/.webm/.mov), or YouTube/Vimeo URLs.
+        fields:
+          - name: src
+            label: Uploaded File (Photo or Video)
+            type: file
+            description: Pick or upload an image or video in Media Library.
+          - name: url
+            label: External URL (YouTube / Vimeo / direct video)
+            type: string
+            description: Optional link if the media is hosted externally.
+          - name: poster
+            label: Video Poster Image (optional)
+            type: image
+          - name: captionEn
+            label: Caption (EN, optional)
+            type: string
+          - name: captionRu
+            label: Caption (RU, optional)
+            type: string
+      - name: finishes
+        label: Finish Variations (optional)
+        type: object
+        list: true
+        description: Optional surface or color finishes selectable inside the project modal.
+        fields:
+          - name: id
+            label: Finish ID
+            type: string
+            description: E.g. black-anodized
+          - name: color
+            label: Swatch Color (Hex)
+            type: string
+            description: E.g. #1c1d20
+          - name: labelEn
+            label: Label (EN)
+            type: string
+          - name: labelRu
+            label: Label (RU)
+            type: string
+          - name: availabilityStatus
+            label: Availability Status
+            type: select
+            options:
+              values:
+                - name: in_progress
+                  label: In progress / В процессе
+                - name: made_to_order
+                  label: Made to order / Под заказ
+                - name: in_stock
+                  label: In stock / В наличии
+                - name: out_of_stock
+                  label: Out of stock / Нет в наличии
+          - name: priceEn
+            label: Price (EN, optional)
+            type: string
+          - name: priceRu
+            label: Price (RU, optional)
+            type: string
+          - name: image
+            label: Linked Photo (optional)
+            type: image
+            description: Switch gallery to this photo when the finish is selected.
       - name: en
         label: English (EN)
         type: object
@@ -189,13 +281,19 @@ content:
             type: text
             required: true
           - name: role
-            label: Role
+            label: Role (optional, hidden)
             type: string
-            required: true
           - name: status
-            label: Status
+            label: Status (optional, hidden)
             type: string
-            required: true
+          - name: availability
+            label: Availability (optional)
+            type: string
+            description: E.g. In stock, Small batch, Made to order
+          - name: price
+            label: Price (optional)
+            type: string
+            description: E.g. $240 or From $180
           - name: imageAlt
             label: Image Alt Text
             type: string
@@ -233,13 +331,19 @@ content:
             type: text
             required: true
           - name: role
-            label: Role
+            label: Role (optional, hidden)
             type: string
-            required: true
           - name: status
-            label: Status
+            label: Status (optional, hidden)
             type: string
-            required: true
+          - name: availability
+            label: Availability (optional)
+            type: string
+            description: Например: В наличии, Малая серия, Под заказ
+          - name: price
+            label: Price (optional)
+            type: string
+            description: Например: 18 000 ₽ или от 12 000 ₽
           - name: imageAlt
             label: Image Alt Text
             type: string
@@ -292,6 +396,31 @@ content:
         label: Published
         type: boolean
         default: true
+      - name: image
+        label: Cover Photo (optional)
+        type: image
+        description: Shown alongside the note in the list and at the top of the article.
+      - name: gallery
+        label: Gallery (Photos & Videos, optional)
+        type: object
+        list: true
+        description: Add extra photos or videos shown inside the note.
+        fields:
+          - name: src
+            label: Uploaded File (Photo or Video)
+            type: file
+          - name: url
+            label: External URL (YouTube / Vimeo / direct video)
+            type: string
+          - name: poster
+            label: Video Poster Image (optional)
+            type: image
+          - name: captionEn
+            label: Caption (EN, optional)
+            type: string
+          - name: captionRu
+            label: Caption (RU, optional)
+            type: string
       - name: en
         label: English (EN)
         type: object
@@ -299,19 +428,15 @@ content:
           - name: title
             label: Title
             type: string
-            required: true
           - name: tag
             label: Tag
             type: string
-            required: true
           - name: readTime
             label: Read Time
             type: string
-            required: true
           - name: excerpt
             label: Excerpt
             type: text
-            required: true
           - name: paragraphs
             label: Article Paragraphs
             type: text
@@ -319,7 +444,6 @@ content:
           - name: keyTakeaway
             label: Key Takeaway
             type: text
-            required: true
       - name: ru
         label: Russian (RU)
         type: object
@@ -327,19 +451,15 @@ content:
           - name: title
             label: Title
             type: string
-            required: true
           - name: tag
             label: Tag
             type: string
-            required: true
           - name: readTime
             label: Read Time
             type: string
-            required: true
           - name: excerpt
             label: Excerpt
             type: text
-            required: true
           - name: paragraphs
             label: Article Paragraphs
             type: text
@@ -347,4 +467,3 @@ content:
           - name: keyTakeaway
             label: Key Takeaway
             type: text
-            required: true

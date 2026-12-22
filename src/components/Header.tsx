@@ -1,10 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import type { Language, TranslationDictionary } from '../i18n/translations';
-import type { Theme } from '../utils/preferences';
+import type {
+  Language,
+  PageRoute,
+  TranslationDictionary,
+} from '../i18n/translations';
+import { formatHashForRoute, type Theme } from '../utils/preferences';
 
 interface HeaderProps {
   t: TranslationDictionary['nav'];
+  activeRoute: PageRoute;
+  onNavigate: (route: PageRoute) => void;
   language: Language;
   onLanguageChange: (lang: Language) => void;
   theme: Theme;
@@ -13,6 +19,8 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   t,
+  activeRoute,
+  onNavigate,
   language,
   onLanguageChange,
   theme,
@@ -38,15 +46,20 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  const navLinks = [
-    { href: '#home', label: t.home },
-    { href: '#projects', label: t.projects },
-    { href: '#notes', label: t.notes },
-    { href: '#about', label: t.about },
+  const navLinks: Array<{ route: PageRoute; label: string }> = [
+    { route: 'home', label: t.home },
+    { route: 'projects', label: t.projects },
+    { route: 'notes', label: t.notes },
+    { route: 'about', label: t.about },
   ];
 
-  const handleLinkClick = () => {
+  const handleRouteClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    route: PageRoute
+  ) => {
+    event.preventDefault();
     setMenuOpen(false);
+    onNavigate(route);
   };
 
   return (
@@ -54,37 +67,48 @@ export const Header: React.FC<HeaderProps> = ({
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
         scrolled || menuOpen
           ? 'border-b border-line bg-canvas/90 backdrop-blur-md'
-          : 'border-b border-transparent bg-canvas/70 backdrop-blur-sm'
+          : 'border-b border-line/60 bg-canvas/80 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6 lg:px-8">
         {/* Zone 1: Brand wordmark */}
         <a
           href="#home"
-          onClick={handleLinkClick}
+          onClick={(e) => handleRouteClick(e, 'home')}
           className="shrink-0 whitespace-nowrap text-base font-semibold tracking-tight text-ink transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas sm:text-[17px]"
         >
           PrimalWorkflow
         </a>
 
-        {/* Zone 2: Desktop navigation */}
+        {/* Zone 2: Desktop page navigation */}
         <nav
           aria-label={t.primaryNavLabel}
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-7 md:flex lg:gap-8"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="group relative shrink-0 whitespace-nowrap py-1 text-sm font-medium text-muted transition-colors duration-150 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
-            >
-              {link.label}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-accent transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-              />
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeRoute === link.route;
+            return (
+              <a
+                key={link.route}
+                href={formatHashForRoute(link.route)}
+                onClick={(e) => handleRouteClick(e, link.route)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`group relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+                  isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {link.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    isActive
+                      ? 'scale-x-100'
+                      : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Language & theme controls + mobile trigger */}
@@ -162,17 +186,23 @@ export const Header: React.FC<HeaderProps> = ({
           className="border-y border-line-strong bg-canvas px-6 py-3 shadow-lg md:hidden"
         >
           <ul className="flex flex-col divide-y divide-line">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={handleLinkClick}
-                  className="flex min-h-12 items-center justify-between text-base font-medium text-ink transition-colors duration-150 hover:text-accent"
-                >
-                  <span>{link.label}</span>
-                </a>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeRoute === link.route;
+              return (
+                <li key={link.route}>
+                  <a
+                    href={formatHashForRoute(link.route)}
+                    onClick={(e) => handleRouteClick(e, link.route)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex min-h-12 items-center justify-between text-base font-medium transition-colors duration-150 ${
+                      isActive ? 'text-accent' : 'text-ink hover:text-accent'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       )}
